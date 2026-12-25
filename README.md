@@ -4,11 +4,11 @@
 
 [![C++17](https://img.shields.io/badge/C%2B%2B-17-blue.svg)](https://isocpp.org/)
 
-A Modern **C++17** implementation of a 3D $ \mathbb{P}_1 $-Lagrange Finite Element Method (FEM) solver for an elliptic transmission problem with a normal flux jump across an interior interface.
+A Modern **C++17** implementation of a 3D $\mathbb{P}_1$-Lagrange Finite Element Method (FEM) solver for an elliptic transmission problem with a normal flux jump across an interior interface.
 
 ## Mathematical Formulation
 
-Let $\Omega \subset \mathbb{R}^3$ be a bounded domain partitioned into two subdomains $\overline{\Omega} = \overline{\Omega}_{-} \cup \overline{\Omega}_{+}$ with interface $\Gamma = \partial\Omega_{-}$ and outer boundary $\Sigma = \partial\Omega$. We solve:
+Let $\Omega \subset \mathbb{R}^3$ be a bounded domain partitioned into two subdomains $\overline{\Omega} = \overline{\Omega}_- \cup \overline{\Omega}_+$ with interface $\Gamma = \partial\Omega_{-}$ and outer boundary $\Sigma = \partial\Omega$. We solve:
 
 $$
 \begin{cases}
