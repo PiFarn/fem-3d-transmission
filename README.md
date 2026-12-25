@@ -8,7 +8,7 @@ A Modern **C++17** implementation of a 3D $\mathbb{P}_1$-Lagrange Finite Element
 
 ## Mathematical Formulation
 
-Let $\Omega \subset \mathbb{R}^3$ be a bounded domain partitioned into two subdomains $\overline{\Omega} = \overline{\Omega}_- \cup \overline{\Omega}_+$ with interface $\Gamma = \partial\Omega_{-}$ and outer boundary $\Sigma = \partial\Omega$. We solve:
+Let $\Omega \subset \mathbb{R}^3$ be a bounded domain partitioned into two subdomains $`\overline{\Omega} = \overline{\Omega}_- \cup \overline{\Omega}_+`$ with interface $\Gamma = \partial\Omega_-$ and outer boundary $\Sigma = \partial\Omega$. We solve:
 
 $$
 \begin{cases}
