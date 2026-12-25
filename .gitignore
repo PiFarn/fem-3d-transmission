@@ -1,0 +1,16 @@
+# Build directories & compiled binaries
+build/
+analytical_validation
+flux_transmission
+*.o
+*.out
+
+# Editor temporary files
+*~
+*.swp
+.vscode/
+.idea/
+
+# Large meshes and generated output files
+mesh/*
+!mesh/.gitkeep
