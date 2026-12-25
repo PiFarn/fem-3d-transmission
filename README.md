@@ -4,11 +4,11 @@
 
 [![C++17](https://img.shields.io/badge/C%2B%2B-17-blue.svg)](https://isocpp.org/)
 
-A Modern **C++17** implementation of a 3D $/mathbb{P}_1$ Lagrange Finite Element Method (FEM) solver for an elliptic transmission problem with a normal flux jump across an interior interface.
+A Modern **C++17** implementation of a 3D $\mathbb{P}_1$ Lagrange Finite Element Method (FEM) solver for an elliptic transmission problem with a normal flux jump across an interior interface.
 
 ## Mathematical Formulation
 
-Let $\Omega \subset \mathbb{R}^3$ be a bounded domain partitioned into two subdomains $\overline{\Omega} = \overline{\Omega_{-}} \cup \overline{\Omega_{+}}$ with interface $\Gamma = \partial\Omega_{-}$ and outer boundary $\Sigma = \partial\Omega$. We solve:
+Let $\Omega \subset \mathbb{R}^3$ be a bounded domain partitioned into two subdomains $\overline{\Omega} = \overline{\Omega}_{-} \cup \overline{\Omega}_{+}$ with interface $\Gamma = \partial\Omega_{-}$ and outer boundary $\Sigma = \partial\Omega$. We solve:
 
 $$
 \begin{cases}
@@ -30,12 +30,12 @@ $$
 
 ```text
 ├── include/          # C++17 header-only library (mesh, elements, sparse matrices, CG solver)
-✜── src/              # Main executables (analytical_validation.cpp, flux_transmission.cpp)
+├── src/              # Main executables (analytical_validation.cpp, flux_transmission.cpp)
 ├── scripts/          # Batch execution script (run_all.sh)
 ├── captures/         # Visualization screenshots
 ├── mesh/            # Input mesh directory (geometrie1/, geometrie2/, geometrie3/)
 ├── CMakeLists.txt    # CMake build configuration
-⌔── LICENSE           # MIT License
+└── LICENSE           # MIT License
 ```
 
 ## Build & Run
