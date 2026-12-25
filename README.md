@@ -1,14 +1,18 @@
-# 3D \(\mathbb{P}_1\)-Lagrange Finite Element Solver — Interface Transmission Problem
+# 3D \(mathbb{P}_1\)-Lagrange Finite Element Solver — Interface Transmission Problem
 
-A modern **C++17** implementation of a 3D \(\mathbb{P}_1\)-Lagrange Finite Element Method (FEM) solver for an elliptic transmission problem with a normal flux jump across an interior interface.
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+[![C++17](https://img.shields.io/badge/C%2B%2B-17-blue.svg)](https://isocpp.org/)
+
+A Modern **C++17** implementation of a 3D $/mathbb{P}_1$ Lagrange Finite Element Method (FEM) solver for an elliptic transmission problem with a normal flux jump across an interior interface.
 
 ## Mathematical Formulation
 
-Let \(\Omega \subset \mathbb{R}^3\) be a bounded domain partitioned into two subdomains \(\overline{\Omega} = \overline{\Omega}_- \cup \overline{\Omega}_+\) with interface \(\Gamma = \partial\Omega_-\) and outer boundary \(\Sigma = \partial\Omega\). We solve:
+Let $\Omega \subset \mathbb{R}^3$ be a bounded domain partitioned into two subdomains $\overline{\Omega} = \overline{\Omega_{-}} \cup \overline{\Omega_{+}}$ with interface $\Gamma = \partial\Omega_{-}$ and outer boundary $\Sigma = \partial\Omega$. We solve:
 
 $$
 \begin{cases}
-\Delta u = 0 & \text{in } \Omega_- \cup \Omega_+ \\
+\Delta u = 0 & \text{in } \Omega_{-} \cup \Omega_{+} \\
 u\vert_{\Gamma}^+ - u\vert_{\Gamma}^- = 0 & \text{on } \Gamma \\
 \partial_n u\vert_{\Gamma}^+ - \partial_n u\vert_{\Gamma}^- = f\vert_{\Gamma} & \text{on } \Gamma \\
 u\vert_{\Sigma} = 0 & \text{on } \Sigma
@@ -17,22 +21,68 @@ $$
 
 ### Key Features
 - **Sparse Matrix Algebra**: Triplet assembly in **COO** format (`CooMatrix`) and conversion to **CSR** format (`Csr`) for fast matrix-vector products.
-- **Iterative Solver**: Preconditioner-ready Conjugate Gradient (`CG`) solver and homogeneous Dirichlet boundary condition enforcement via pseudo-elimination.
-- **3D/2D Mesh Processing**: Medit `.mesh` I/O with subdomain filtering (`tags`), outward-oriented boundary extraction (`signedBoundary`), and unit surface normal computation (`NormalTo`).
-- **Analytical Validation**: Relative \(L^2(\Omega)\) and \(H^1(\Omega)\) error evaluation against exact spherical harmonic solutions on concentric balls.
+- +*Iterative Solver**: Conjugate Gradient (`CG`) solver and homogeneous Dirichlet boundary condition enforcement via pseudo-elimination.
+- +*3D/2D Mesh Processing**: Medit `.mesh` I/O with subdomain filtering (`tags`), outward-oriented boundary extraction (`signedBoundary`), and unit surface normal computation (`NormalTo`).
+- +*Analytical Validation**: Relative $L^2(\Omega)$ and $H^1(\Omega)$ error evaluation against exact spherical harmonic solutions on concentric balls.
 - **Visualization Exports**: Scalar and vector field exports compatible with **Medit** (`.bb`) and **Gmsh** (`.msh`).
 
 ## Project Structure
 
 ```text
 ├── include/          # C++17 header-only library (mesh, elements, sparse matrices, CG solver)
-├── src/              # Main executables (analytical_validation.cpp, flux_transmission.cpp)
+✜── src/              # Main executables (analytical_validation.cpp, flux_transmission.cpp)
 ├── scripts/          # Batch execution script (run_all.sh)
-├── docs/             # Problem statement, analytical derivation (PDF), and result screenshots
-└── CMakeLists.txt    # CMake build configuration
+├── captures/         # Visualization screenshots
+├── mesh/            # Input mesh directory (geometrie1/, geometrie2/, geometrie3/)
+├── CMakeLists.txt    # CMake build configuration
+⌔── LICENSE           # MIT License
+```
+
+## Build & Run
+
+```bash
+mkdir build && cd build
+cmake ..
+make -j
+cd ..
+```
+
+### Running Simulations
+Place your input `.mesh` files inside a `mesh/` directory (organized as `geometrie1/`, `geometrie2/`, `geometrie3/`), then run:
+
+```bash
+# Analytical validation (f = 1) and L2/H1 convergence analysis
+./build/analytical_validation -s 01 -d mesh/
+
+# Outward unit normals on Gamma and solution for flux source f = n . g
+./build/flux_transmission -g 1 -s 01 -d mesh/
+
+# Run all geometries (1, 2, 3) and mesh refinements (01, 005, 0025)
+./scripts/run_all.sh
+```
+
+## Visualization (Medit / Gmsh)
+
+Generated fields can be inspected using **Gmsh** or **[Medit](https://github.com/ISCDtoolbox/Medit)**:
+```bash
+gmsh mesh/n_geometrie1_01_Om1.msh
+medit mesh/uh_g_geometrie3_0025
+```
+
+### Useful Medit Keyboard Shortcuts
+- **`m`**: Toggle color map and legend
+- **`w`**: Display vector field arrows
+- **`N`**: Display vertex/triangle normals
+- **`o`**: Toggle iso-contour lines
+- **`F1`**: Enable cutting plane (**`F2`**: rotate plane, **`F3`**: rotate object)
+- **`c` + `f` + `l` + Right-click (`Data > Toggle iso-surfaces`)**: Render translucent 3D iso-surfaces
 
 ## Numerical Results & Visualizations
 
 | Outward Normals & Vector Field $g(x)$ on Torus ($\Gamma$) | 3D Solution $u_h$ Iso-surfaces & Cut Plane (Geometry 3) |
 | :---: | :---: |
 | ![Torus Normals and Vector Field](captures/dual-tore.png) | ![Geometry 3 Iso-surfaces](captures/uh-g_geo3.png) |
+
+## License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
