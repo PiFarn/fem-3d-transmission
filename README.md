@@ -1,10 +1,10 @@
-# 3D \(mathbb{P}_1\)-Lagrange Finite Element Solver — Interface Transmission Problem
+# 3D $\mathbb{P}_1$-Lagrange Finite Element Solver — Interface Transmission Problem
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 [![C++17](https://img.shields.io/badge/C%2B%2B-17-blue.svg)](https://isocpp.org/)
 
-A Modern **C++17** implementation of a 3D $\mathbb{P}_1$ Lagrange Finite Element Method (FEM) solver for an elliptic transmission problem with a normal flux jump across an interior interface.
+A Modern **C++17** implementation of a 3D $ \mathbb{P}_1 $-Lagrange Finite Element Method (FEM) solver for an elliptic transmission problem with a normal flux jump across an interior interface.
 
 ## Mathematical Formulation
 
@@ -33,7 +33,7 @@ $$
 ├── src/              # Main executables (analytical_validation.cpp, flux_transmission.cpp)
 ├── scripts/          # Batch execution script (run_all.sh)
 ├── captures/         # Visualization screenshots
-├── mesh/            # Input mesh directory (geometrie1/, geometrie2/, geometrie3/)
+├── mesh/             # Input mesh directory (geometrie1/, geometrie2/, geometrie3/)
 ├── CMakeLists.txt    # CMake build configuration
 └── LICENSE           # MIT License
 ```
