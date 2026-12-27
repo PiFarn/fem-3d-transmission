@@ -93,6 +93,14 @@ medit mesh/uh_g_geometrie3_0025
 | :---: | :---: |
 | ![L2 and H1 Convergence](captures/fem3d_convergence.png) | ![Radial Flux 3D Solution](captures/uh_radial_geo1.png) |
 
+| High-Contrast Conductivity ($\sigma_- = 50, \sigma_+ = 1$, Geo 3) | Quadrupolar Spherical Harmonic ($l = 2$, Geo 1) |
+| :---: | :---: |
+| ![Conductivity Jump Geo 3](captures/uh_cond_geo3.png) | ![Quadrupole Harmonic Geo 1](captures/uh_quad_geo1.png) |
+
+| Debye-Hückel Screening ($-\Delta u + \kappa^2 u = 0, \kappa = 8$, Geo 2) | 3D PyVista Visualization CLI |
+| :---: | :--- |
+| ![Debye Screening Geo 2](captures/uh_debye_geo2.png) | Render any `.mesh` + `.bb` pair:<br>`python3 scripts/visualize_medit_3d.py mesh/uh_debye_geometrie2_005.mesh mesh/uh_debye_geometrie2_005.bb` |
+
 ## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
