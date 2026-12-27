@@ -19,8 +19,10 @@ include_directories(${CMAKE_SOURCE_DIR}/include)
 
 add_executable(analytical_validation src/analytical_validation.cpp)
 add_executable(flux_transmission src/flux_transmission.cpp)
+add_executable(dipole_transmission src/dipole_transmission.cpp)
 
 if(OpenMP_CXX_FOUND)
     target_link_libraries(analytical_validation PRIVATE OpenMP::OpenMP_CXX)
     target_link_libraries(flux_transmission PRIVATE OpenMP::OpenMP_CXX)
+    target_link_libraries(dipole_transmission PRIVATE OpenMP::OpenMP_CXX)
 endif()

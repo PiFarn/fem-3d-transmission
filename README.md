@@ -59,6 +59,12 @@ Input meshes for `geometrie1/`, `geometrie2/`, and `geometrie3/` are included in
 
 # Run all geometries (1, 2, 3) and mesh refinements (01, 005, 0025)
 ./scripts/run_all.sh
+
+# Radial flux transmission f(x) = x . n(x) on Gamma
+./build/dipole_transmission -g 1 -s 005 -d mesh/
+
+# Generate L2 / H1 log-log convergence plot
+python3 scripts/plot_convergence_and_3d.py
 ```
 
 ## Visualization (Medit / Gmsh)
@@ -82,6 +88,10 @@ medit mesh/uh_g_geometrie3_0025
 | Outward Normals & Vector Field $g(x)$ on Torus ($\Gamma$) | 3D Solution $u_h$ Iso-surfaces & Cut Plane (Geometry 3) |
 | :---: | :---: |
 | ![Torus Normals and Vector Field](captures/dual-tore.png) | ![Geometry 3 Iso-surfaces](captures/uh-g_geo3.png) |
+
+| $L^2(\Omega)$ & $H^1(\Omega)$ Convergence Rates (Geometry 1) | Radial Flux Transmission $f = \mathbf{x} \cdot \mathbf{n}$ (Geometry 1) |
+| :---: | :---: |
+| ![L2 and H1 Convergence](captures/fem3d_convergence.png) | ![Radial Flux 3D Solution](captures/uh_radial_geo1.png) |
 
 ## License
 
