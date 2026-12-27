@@ -11,10 +11,16 @@ endif()
 
 add_compile_options(-Wall -Wextra -Wpedantic)
 if(CMAKE_BUILD_TYPE STREQUAL "Release")
-    add_compile_options(-O3)
+    add_compile_options(-O3 -march=native)
 endif()
 
+find_package(OpenMP)
 include_directories(${CMAKE_SOURCE_DIR}/include)
 
 add_executable(analytical_validation src/analytical_validation.cpp)
 add_executable(flux_transmission src/flux_transmission.cpp)
+
+if(OpenMP_CXX_FOUND)
+    target_link_libraries(analytical_validation PRIVATE OpenMP::OpenMP_CXX)
+    target_link_libraries(flux_transmission PRIVATE OpenMP::OpenMP_CXX)
+endif()

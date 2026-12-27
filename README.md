@@ -8,7 +8,7 @@ A Modern **C++17** implementation of a 3D $\mathbb{P}_1$-Lagrange Finite Element
 
 ## Mathematical Formulation
 
-Let $\Omega \subset \mathbb{R}^3$ be a bounded domain partitioned into two subdomains $`\overline{\Omega} = \overline{\Omega}_- \cup \overline{\Omega}_+`$ with interface $\Gamma = \partial\Omega_-$ and outer boundary $\Sigma = \partial\Omega$. We solve:
+Let $\Omega \subset \mathbb{R}^3$ be a bounded domain partitioned into two subdomains $\overline{\Omega} = \overline{\Omega}_- \cup \overline{\Omega}_+$ with interface $\Gamma = \partial\Omega_-$ and outer boundary $\Sigma = \partial\Omega$. We solve:
 
 $$
 \begin{cases}
@@ -21,9 +21,9 @@ $$
 
 ### Key Features
 - **Sparse Matrix Algebra**: Triplet assembly in **COO** format (`CooMatrix`) and conversion to **CSR** format (`Csr`) for fast matrix-vector products.
-- +*Iterative Solver**: Conjugate Gradient (`CG`) solver and homogeneous Dirichlet boundary condition enforcement via pseudo-elimination.
-- +*3D/2D Mesh Processing**: Medit `.mesh` I/O with subdomain filtering (`tags`), outward-oriented boundary extraction (`signedBoundary`), and unit surface normal computation (`NormalTo`).
-- +*Analytical Validation**: Relative $L^2(\Omega)$ and $H^1(\Omega)$ error evaluation against exact spherical harmonic solutions on concentric balls.
+- **Iterative Solver**: Conjugate Gradient (`CG`) solver and homogeneous Dirichlet boundary condition enforcement via pseudo-elimination.
+- **3D/2D Mesh Processing**: Medit `.mesh` I/O with subdomain filtering (`tags`), outward-oriented boundary extraction (`signedBoundary`), and unit surface normal computation (`NormalTo`).
+- **Analytical Validation**: Relative $L^2(\Omega)$ and $H^1(\Omega)$ error evaluation against exact spherical harmonic solutions on concentric balls.
 - **Visualization Exports**: Scalar and vector field exports compatible with **Medit** (`.bb`) and **Gmsh** (`.msh`).
 
 ## Project Structure
@@ -48,7 +48,7 @@ cd ..
 ```
 
 ### Running Simulations
-Place your input `.mesh` files inside a `mesh/` directory (organized as `geometrie1/`, `geometrie2/`, `geometrie3/`), then run:
+Input meshes for `geometrie1/`, `geometrie2/`, and `geometrie3/` are included in `mesh/` (`01`, `005`, and compressed `0025.mesh.gz`). Run:
 
 ```bash
 # Analytical validation (f = 1) and L2/H1 convergence analysis

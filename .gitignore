@@ -1,16 +1,11 @@
-# Build directories & compiled binaries
 build/
-analytical_validation
-flux_transmission
-*.o
-*.out
-
-# Editor temporary files
-*~
-*.swp
-.vscode/
-.idea/
-
-# Large meshes and generated output files
-mesh/*
-!mesh/.gitkeep
+# Ignore generated solution outputs in mesh/ (up to 148 MB)
+mesh/*.mesh
+mesh/*.bb
+mesh/*.msh
+# Keep input meshes in subdirectories
+!mesh/geometrie1/**
+!mesh/geometrie2/**
+!mesh/geometrie3/**
+mesh/geometrie*/*_0025.mesh
+!mesh/geometrie*/*_0025.mesh.gz

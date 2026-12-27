@@ -9,6 +9,10 @@ if [[ ! -x "${BUILD_DIR}/analytical_validation" || ! -x "${BUILD_DIR}/flux_trans
     exit 1
 fi
 
+for gz in "${MESH_DIR}"/geometrie*/*_0025.mesh.gz; do
+    [ -f "$gz" ] && [ ! -f "${gz%.gz}" ] && gunzip -kf "$gz"
+done
+
 echo "========================================================"
 echo "  Part 1: Analytical Validation (f = 1, L2/H1 Errors)"
 echo "========================================================"
