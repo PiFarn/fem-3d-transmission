@@ -67,12 +67,24 @@ Input meshes for `geometrie1/`, `geometrie2/`, and `geometrie3/` are included in
 python3 scripts/plot_convergence_and_3d.py
 ```
 
-## Visualization (Medit / Gmsh)
+### Python Environment (Post-Processing & 3D Animations)
+The C++17 solver executables have zero external dependencies beyond the C++ standard library and OpenMP. To run the convergence plots and PyVista 3D rendering scripts:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+## Visualization (Medit / Gmsh / PyVista)
 
 Generated fields can be inspected using **Gmsh** or **[Medit](https://github.com/ISCDtoolbox/Medit)**:
 ```bash
 gmsh mesh/n_geometrie1_01_Om1.msh
 medit mesh/uh_g_geometrie3_0025
+medit mesh/uh_cond_geometrie3_005
+medit mesh/uh_quad_geometrie1_005
+medit mesh/uh_debye_geometrie2_005
 ```
 
 ### Useful Medit Keyboard Shortcuts
