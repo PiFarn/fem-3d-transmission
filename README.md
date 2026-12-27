@@ -85,6 +85,12 @@ medit mesh/uh_g_geometrie3_0025
 
 ## Numerical Results & Visualizations
 
+### Dynamic 3D Acoustic Wave Propagation Across Toroidal Interfaces ($\partial_{tt} u - c^2 \Delta u = f(t)\delta_\Gamma$)
+
+| Centered Torus (Geometry 3) | Off-Center Torus (Geometry 2) |
+| :---: | :---: |
+| ![3D Wave Geometry 3](captures/anim_wave_3d_geo3.gif) | ![3D Wave Geometry 2](captures/anim_wave_3d_geo2.gif) |
+
 | Outward Normals & Vector Field $g(x)$ on Torus ($\Gamma$) | 3D Solution $u_h$ Iso-surfaces & Cut Plane (Geometry 3) |
 | :---: | :---: |
 | ![Torus Normals and Vector Field](captures/dual-tore.png) | ![Geometry 3 Iso-surfaces](captures/uh-g_geo3.png) |

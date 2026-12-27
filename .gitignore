@@ -1,4 +1,6 @@
 build/
+.venv/
+
 # Ignore generated solution outputs in mesh/ (up to 148 MB)
 mesh/*.mesh
 mesh/*.bb
@@ -9,3 +11,5 @@ mesh/*.msh
 !mesh/geometrie3/**
 mesh/geometrie*/*_0025.mesh
 !mesh/geometrie*/*_0025.mesh.gz
+mesh/wave_frames/
+mesh/wave_frames_geo2/
